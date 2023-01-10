@@ -3,7 +3,7 @@ const {
   Model
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
-  class Events extends Model {
+  class Event extends Model {
     /**
      * Helper method for defining associations.
      * This method is not a part of Sequelize lifecycle.
@@ -11,9 +11,10 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       this.belongsTo(models.User, { foreignKey: 'id' });
+      this.hasMany(models.Member, { foreignKey: "event_id" });
     }
   }
-  Events.init({
+  Event.init({
     name: DataTypes.TEXT,
     user_id: DataTypes.INTEGER,
     description: DataTypes.TEXT,
@@ -21,7 +22,7 @@ module.exports = (sequelize, DataTypes) => {
     finish: DataTypes.DATE
   }, {
     sequelize,
-    modelName: 'Events',
+    modelName: 'Event',
   });
-  return Events;
+  return Event;
 };
