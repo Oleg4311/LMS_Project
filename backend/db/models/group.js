@@ -11,6 +11,8 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       this.hasMany(models.User, { foreignKey: "group_id" });
+      this.hasMany(models.Lecture, { foreignKey: "group_id" });
+      this.hasMany(models.Vote, { foreignKey: "group_id" });
     }
   }
   Group.init({
