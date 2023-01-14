@@ -1,4 +1,4 @@
-import {INIT_PAIR, INIT_ARRAY_PAIR } from "./actionsTypes";
+import {INIT_PAIR} from "./actionsTypes";
 
 const initialState = [];
 export default function pairsReducer(state = initialState, action) {
