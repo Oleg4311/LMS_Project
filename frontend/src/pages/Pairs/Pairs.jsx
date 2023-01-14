@@ -11,6 +11,9 @@ import BackButton from '../../components/backButton/BackButton';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { initGroupAC } from '../../store/group/actionsCreators';
+import { initPairsAC } from '../../store/pairs/actionsCreators';
+import { useState } from 'react';
+import { Button } from '@mui/material';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -32,118 +35,156 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   },
 }));
 
+function getShuffledArr(array) {
+  let result = [], source = array.concat([]);
 
-export default function Pairs() {
+  while (source.length) {
+    let index = Math.floor((Math.random()-0.5) * source.length);
+    result.push(source.splice(index, 1)[0]);
+ }
+
+  if(result === array){
+      result.reverse();
+  }
+ 
+
+  return result;
+}
+
+function getPairs(arr){
+    const res = getShuffledArr(arr)
+    const pairs = [];
+    for (let i = 0; i < res.length/2; i++) { 
+      if(res.length % 2 === 0){
+        pairs.push([res[2*i].login, res[2*i+1].login])
+      } else {
+        const popped = res.pop();
+        pairs.push([res[2*i].login, res[2*i+1].login])
+        pairs.at(-1).push(popped.login)
+      }
+    }
+    return pairs;
+}
+
+export default function Pairs2() {
   const dispatch = useDispatch();
 
   const {id} = useParams();
   
   const group = useSelector((store) => store.group);
-  console.log("🚀 ~ file: Pairs.jsx:42 ~ Pairs ~ group", group[0])
+  // const pairs = useSelector((store) => store.pairs);
 
+  React.useEffect(() => {
+    dispatch(initGroupAC(id));
+    // dispatch(initPairsAC(id));
+}, []);
+
+  // console.log("🚀 ~ file: Pairs2.jsx:75 ~ Pairs2 ~ pairs", pairs)
   
 
   function createData(week1, week2, week3, week4) {
     return { week1, week2, week3, week4 };
   }
-
-  const nameGroup = group[0] !== undefined ? group[0].name : "testName";
-  console.log("🚀 ~ file: Pairs.jsx:52 ~ Pairs ~ nameGroup", nameGroup)
   
-  const myGroup = group[0] !== undefined ? group[0].Users : [[{login: "testLogin"}, {login: "testLogin2"}], [{login: "testLogin3"}, {login: "testLogin4"}], [{login: "testLogin5"}, {login: "testLogin6"}]];
-  console.log("🚀 ~ file: Pairs.jsx:55 ~ Pairs ~ myGroup", myGroup)
+  const myGroup = group[0] !== undefined ? group[0].Users : [{login: "testLogin"}, {login: "testLogin2"}, {login: "testLogin3"}, {login: "testLogin4"}, {login: "testLogin5"}, {login: "testLogin6"}];
+  console.log("🚀 ~ file: Pairs2.jsx:90 ~ Pairs2 ~ myGroup ", myGroup )
 
-
-function shuffle(arr){
- let j;
- for(var i = arr.length - 1; i > 0; i--){
- j = Math.floor(Math.random()*(i + 1));
- [arr[i], arr[j]] = [arr[j], arr[i]];
- }
- return arr;
+const getfirstRowsArr = () => {
+  const phrase = 'Расписание ещё не составлено';
+  const days = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница'];
+  let firstRows = [];
+  for (let i = 0; i < 10; i++) {
+      firstRows = [
+        createData(days[0], days[0], days[0], days[0]),
+        createData(phrase, phrase, phrase, phrase),
+        createData(days[1], days[1], days[1], days[1]),
+        createData(phrase, phrase, phrase, phrase),
+        createData(days[2], days[2], days[2], days[2]),
+        createData(phrase, phrase, phrase, phrase),
+        createData(days[3], days[3], days[3], days[3]),
+        createData(phrase, phrase, phrase, phrase),
+        createData(days[4], days[4], days[4], days[4]),
+        createData(phrase, phrase, phrase, phrase),
+      ];
+  }
+return firstRows;
 }
-const pairing = (list) => {
- let firsthalf = new Set();
- const indexes = Array.from({length: list
-.length
-}, (_, i) => i);
- while (firsthalf.size < (list.length % 2 ? 
-Math
-.floor(list.length /2) + 1 : list.length / 2
-)) {
- firsthalf.add(Math.floor(Math.random() * (
-list
-.length - 0.5)));
- }
- let secondhalf = indexes.filter(ind => {
- if ([...firsthalf.keys()].some(el => ind === el)) return false;
- return true;
- });
- firsthalf = shuffle([...firsthalf.keys()]);
- secondhalf = shuffle(secondhalf);
- let res = [];
- firsthalf.forEach((ind, i) => {
- if (i < secondhalf.length) {
- res.push([list[ind], list[secondhalf[i]]])
- } else {
- const l = Math.floor(Math.random() * (firsthalf.length - 1));
- console.log('===', l);
- res[l].push(list[ind]);
- }
- });
- return res;
+
+const initialState = getfirstRowsArr();
+
+const[rows, setRows] = useState([])
+
+const[myData, setData] = useState([])
+
+  const getMyPairs = () => {
+    let myArrPairs = [];
+    for (let index = 0; index < 12; index++) {
+      let row = getPairs(myGroup);
+      myArrPairs.push(row)
+    }
+    return myArrPairs;
+  }
+
+  const getArr = getMyPairs();
+
+  const getRowUl = (row) => {
+    let ul = <ul>{row.map((el) => <li>{el.join('-')}</li> )}</ul>;
+    return ul;
+  }
+
+const getRowsArr = () => {
+  const days = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница'];
+  let myRows = [];
+    myRows = [
+  createData(days[0], days[0], days[0], days[0]),
+  createData(getRowUl(getArr[0]), getRowUl(getArr[1]), getRowUl(getArr[2]), getRowUl(getArr[3])),
+  createData(days[1], days[1], days[1], days[1]),
+  createData(getRowUl(getArr[4]), getRowUl(getArr[5]), getRowUl(getArr[6]), getRowUl(getArr[7])),
+  createData(days[2], days[2], days[2], days[2]),
+  createData('Solo', 'Solo', 'Solo', 'Solo'),
+  createData(days[3], days[3], days[3], days[3]),
+  createData('Solo', 'Solo', 'Solo', 'Solo'),
+  createData(days[4], days[4], days[4], days[4]),
+  createData(getRowUl(getArr[8]), getRowUl(getArr[9]), getRowUl(getArr[10]), getRowUl(getArr[11])),
+];
+return myRows;
+}
+
+const myArray = getRowsArr();
+console.log("🚀 ~ file: Pairs2.jsx:144 ~ Pairs2 ~ myArray", myArray)
+
+const putCurrentArr = async () => {
+
+  if (group[0] !== undefined) {
+    const response = await fetch(
+      `http://localhost:3100/arrayPairs`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                data: getArr,
+                group_id: id
+            }),
+        }
+        )
+        console.log();
+        const data = await response.json();
+        const arrBack = JSON.parse(data.data);
+        console.log("🚀 ~ file: Pairs2.jsx:134 ~ putCurrentArr ~ arrBack", arrBack)
+        setData(arrBack);
+  }
 };
 
- const pairsArr = pairing(myGroup)
- console.log("🚀 ~ file: Pairs.jsx:98 ~ Pairs ~ pairsArr", pairsArr)
-
-//  const pairsArr = [['vasja', 'kolja'], ['petja', 'fedya']];
+console.log("-------", getRowsArr());
 
 
-  // const [pairs, setPairs] = React.useState([])
+const handleClick = () => {
+  putCurrentArr();
+  setRows(myArray);
+}
 
-
-
-//   function getArray(arr) {
-//     const firstArr = arr.map((pair) => {
-//     const myArr = [
-//       createData(<ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>),
-//       createData(<ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>),
-//       createData(<ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>),
-//       createData(<ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>),
-//       createData(<ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>),
-//       createData(<ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>),
-//       createData(<ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>),
-//       createData(<ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>),
-//       createData(<ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>),
-//       createData(<ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>, <ul><li>{`${pair[0]}-${pair[1]}`}</li></ul>),
-//     ]
-//     return myArr;
-//   })
-//   return firstArr;
-// }
-
-  // const rows = getArray(pairsArr);
-  
-  
-  const rows = [
-    createData('Понедельник', 'Понедельник', 'Понедельник', 'Понедельник'),
-    createData(<ul><li>{`${pairsArr[0][0].login}-${pairsArr[0][1].login}`}</li><li>{`${pairsArr[1][0]}-${pairsArr[1][1]}`}</li></ul>, `${pairsArr[0][0]}-${pairsArr[0][1]}`, `${pairsArr[0][0].login}-${pairsArr[0][1].login}`, `${pairsArr[0][0]}-${pairsArr[0][1]}`),
-    createData('Вторник', 'Вторник', 'Вторник', 'Вторник'),
-    // createData(`${pairsArr}-${pairsArr[0][1]}`, `${pairsArr[0][0]}-${pairsArr[0][1]}`, `${pairsArr[0][0]}-${pairsArr[0][1]}`, `${pairsArr[0][0]}-${pairsArr[0][1]}`),
-    createData('Среда', 'Среда', 'Среда', 'Среда'),
-    createData('Solo', 'Solo', 'Solo', 'Solo'),
-    createData('Четверг', 'Четверг', 'Четверг', 'Четверг'),
-    createData('Solo', 'Solo', 'Solo', 'Solo'),
-    createData('Пятница', 'Пятница', 'Пятница', 'Пятница'),
-    createData('пара', 'пара', 'пара', 'пара'),
-  ];
-
-  console.log("🚀 ~ file: Pairs.jsx:83 ~ Pairs ~ rows ", rows )
-
-  React.useEffect(() => {
-    dispatch(initGroupAC(id));
-}, []);
 
   return (
     <TableContainer component={Paper}>
@@ -178,6 +219,7 @@ list
           ))}
         </TableBody>
       </Table>
+      <Button onClick={handleClick}>Сгруппировать</Button>
     </TableContainer>
   );
 }
