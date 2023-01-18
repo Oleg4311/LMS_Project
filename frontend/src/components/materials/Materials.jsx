@@ -9,6 +9,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { useState, useEffect} from 'react';
 import { initMaterialsAC } from '../../store/materials/actionsCreators';
+import { initGroupsAC } from '../../store/groups/actionsCreators';
+import { initUserInfoAC } from '../../store/userInfo/actionsCreators';
 import { useNavigate } from 'react-router-dom';
 
 export default function Materials() {
@@ -17,10 +19,28 @@ export default function Materials() {
   const [file, setFile] = useState();
   const initialState = { name: '', url: '', groups: [] }
   const [datainput, setDatainput] = useState(initialState);
+  const [groupid, setGroupid] = useState();
+  // const getUserRole = useSelector((store) => store.profile.userRole);
+  const getUserRole = useSelector((store) => store);
+  const getUserId = useSelector((store) => store.profile.userId);
+  console.log(getUserId)
 
+  useEffect(() => {
+    // fetch data
+    const dataFetch = async () => {
+      const data = await (
+        await fetch(
+          "/userinfo"
+        )
+      ).json();
+      // set state when the data received
+      setGroupid(data.Group.id);
 
+    };
+    dataFetch();
+  }, []);
   // console.log(datainput.groups[0].id)
-
+  console.log(groupid)
 
 //   const sendMaterial = async () => {
 //     try {
@@ -99,6 +119,8 @@ const sendFile = async () => {
 
         useEffect(() => {
             dispatch(initMaterialsAC());
+            dispatch(initGroupsAC());
+            dispatch(initUserInfoAC(getUserId));
         }, []);
 
 
@@ -111,9 +133,9 @@ const sendFile = async () => {
           setFile(fholoList)
         }
 
-        console.log(file)
   return (
     <>
+    { (getUserRole !== 'teacher') ? (
     <Grid container spacing={2} columns={16}>
     <Grid item xs={8}>
     <h2>Архив лекций</h2>
@@ -180,6 +202,7 @@ const sendFile = async () => {
       </Button>
     </Grid>
     </Grid>
+    ) : (<div>123</div>)}
     </>
   )
 }
