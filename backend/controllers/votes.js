@@ -20,6 +20,7 @@ exports.allVotes = async (req, res) => {
             res.json(allVotes)
         } catch (error) {
             console.log('ERROR LIST==>', error.message);
+            res.status(500).json({ message: 'Request failed' });
         }
     } else {
         try {
@@ -39,6 +40,7 @@ exports.allVotes = async (req, res) => {
             res.json(allVotes)
         } catch (error) {
             console.log('ERROR LIST==>', error.message);
+            res.status(500).json({ message: 'Request failed' });
         }
     }
 };
@@ -55,6 +57,7 @@ exports.createVote = async (req, res) => {
         res.status(201).json(newVote);
     } catch (error) {
         console.log('ERROR CREATE==>', error.message);
+        res.status(500).json({ message: 'Request failed' });
     }
 }
 
@@ -62,6 +65,9 @@ exports.deleteVote = async (req, res) => {
     const user_id = req.session.currentUserId
     try {
         const vote = await Vote.findByPk(req.params.id);
+        if (!vote) return res.status(404).json({message: 'Vote not found'});
+        if (vote.user_id !== user_id) return res.status(403).json({message: 'This is not your vote'});
+        await Answer.destroy({where: {vote_id: vote.id}});
         await vote.destroy();
         const allVotes = await Vote.findAll({
                 where: {
@@ -72,6 +78,7 @@ exports.deleteVote = async (req, res) => {
         res.json(allVotes)
     } catch (error) {
         console.log('ERROR DELETE==>', error.message);
+        res.status(500).json({ message: 'Request failed' });
     }
 }
 
@@ -79,6 +86,7 @@ exports.getVoteById = async (req, res) => {
     const user_id = req.session.currentUserId
     try {
         const vote = await Vote.findByPk(req.params.id);
+        if (!vote) return res.status(404).json({message: 'Vote not found'});
         const answer = await Answer.findOne({
             where: {
                 vote_id: req.params.id,
@@ -118,6 +126,7 @@ exports.getVoteById = async (req, res) => {
     } catch
         (error) {
         console.log('ERROR GET==>', error.message);
+        res.status(500).json({ message: 'Request failed' });
     }
 }
 ;
@@ -135,5 +144,6 @@ exports.createVoteAnswer = async (req, res) => {
         res.status(201).json(answer);
     } catch (error) {
         console.log('ERROR CREATE ANSWER==>', error.message);
+        res.status(500).json({ message: 'Request failed' });
     }
 }

@@ -1,27 +1,14 @@
-const {Op, fn, col} = require('sequelize');
 const {User, UserChat, Room, Message, UserInfo} = require('../db/models');
 
 exports.findOrCreateChat = async (req, res) => {
     try {
         const {userId} = req.body;
         const {currentUserId} = req.session;
-        const chats = await UserChat.findAll({
-            attributes: ['room_id', [fn('COUNT', col('room_id')), 'count_users']],
-            where: {
-                profile_id: {
-                    [Op.not]: null
-                },
-                [Op.or]: [
-                    {user_id: currentUserId},
-                    {
-                        user_id: userId
-                    },
-                ],
-            },
-            group: ['room_id'],
-        })
-        const room = chats.find(chat => chat.dataValues.count_users === "2");
-        if (!room) {
+        // прежний подсчёт участников комнаты не находил «Сохранённые сообщения» и плодил дубли
+        const existing = await UserChat.findOne({
+            where: {user_id: currentUserId, profile_id: userId}
+        });
+        if (!existing) {
             const newRoom = await Room.create();
             const {login: currentUserName} = await User.findOne({
                 where: {
@@ -56,12 +43,7 @@ exports.findOrCreateChat = async (req, res) => {
                 name
             });
         } else {
-            const {id, name} = await UserChat.findOne({
-                where: {
-                    room_id: room.dataValues.room_id,
-                    user_id: currentUserId
-                }
-            })
+            const {id, name} = existing;
             res.json({
                 id,
                name
@@ -108,7 +90,8 @@ exports.findHistoryForChat = async (req, res) => {
             const {id} = req.params;
             const chat = await UserChat.findOne({
                 where: {
-                    id
+                    id,
+                    user_id: req.session.currentUserId,
                 },
                 include: {
                     model: User,
@@ -119,6 +102,9 @@ exports.findHistoryForChat = async (req, res) => {
                     }
                 }
             })
+            if (!chat) {
+                return res.status(404).send({message: 'Chat not found'});
+            }
             const room = await Room.findOne({
                 where: {
                     id: chat.room_id
@@ -131,7 +117,9 @@ exports.findHistoryForChat = async (req, res) => {
                 },
                 include: {
                     model: User,
-                }
+                    attributes: ['login'],
+                },
+                order: [['createdAt', 'ASC']],
             })
             res.json({
                 messages: messages.map(message => ({

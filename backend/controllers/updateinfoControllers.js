@@ -10,5 +10,6 @@ exports.updateinfo = async (req, res) => {
         res.json(update);
       } catch (error) {
         console.log(error);
+        res.status(500).json({ message: 'Request failed' });
       }
 }

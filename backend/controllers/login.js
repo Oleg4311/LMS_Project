@@ -3,6 +3,10 @@ const bcrypt = require("bcrypt");
 
 exports.loginUser = async (req, res) => {
     const { login, password } = req.body;
+    if (typeof login !== 'string' || typeof password !== 'string') {
+        res.status(400).send({ message: "Login and password are required" });
+        return
+    }
     try {
         const user = await User.findOne({ where: { login } });
         if (!user) {
