@@ -4,7 +4,14 @@ const {UserChat, Room, User} = require('../db/models');
 exports.findOrCreateGroup = async (req, res) => {
     try {
         if (req.session.currentUserName) {
-            const {id, name} = req.body;
+            const {id} = req.body;
+            const room = await Room.findByPk(id);
+            const user = await User.findByPk(req.session.currentUserId);
+            const isForeign = req.session.currentRole === 'student' && room?.group_id !== user.group_id;
+            if (!room?.name || isForeign) {
+                return res.status(403).send({message: 'This room is not available'});
+            }
+            const {name} = room;
             const [row] = await UserChat.findOrCreate({
                 where: {
                     room_id: id,

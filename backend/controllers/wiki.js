@@ -7,5 +7,6 @@ exports.wiki = async (req, res) => {
     res.send(wiki);
   } catch (error) {
       console.log('ERROR LIST==>', error.message);
+      res.status(500).json({ message: 'Request failed' });
   }
 }

@@ -12,5 +12,6 @@ exports.createevent = async (req, res) => {
         res.json(createMember);
       } catch (error) {
         console.log(error);
+        res.status(500).json({ message: 'Request failed' });
       }
 }

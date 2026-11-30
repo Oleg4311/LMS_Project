@@ -13,5 +13,6 @@ exports.listUserinfo = async (req, res) => {
         res.json(userinform)
     } catch (error) {
         console.log('ERROR LIST==>', error.message);
+        res.status(500).json({ message: 'Request failed' });
     }
 }

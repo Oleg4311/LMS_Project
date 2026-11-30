@@ -15,5 +15,6 @@ exports.groupnames = async (req, res) => {
     res.send(groupnames);
   } catch (error) {
       console.log('ERROR LIST==>', error.message);
+      res.status(500).json({ message: 'Request failed' });
   }
 }

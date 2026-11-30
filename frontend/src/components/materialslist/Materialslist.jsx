@@ -63,7 +63,7 @@ export default function Materialslist() {
     {data?.map((item) => {
       return (
         <> 
-        { item.Files[0].url.includes('youtube') ? (
+        { item.Files[0]?.url?.includes('youtube') ? (
           <>
           <Accordion key={crypto.randomUUID()}>
           <AccordionSummary
@@ -86,7 +86,7 @@ export default function Materialslist() {
       allowFullScreen
     />
     </div>
-        <Link href={`${item.Files[0].url}`} underline="hover">
+        <Link href={item.Files[0]?.url} underline="hover">
         {'Перейти к видео лекции'}
       </Link>
         {item?.Files.map((i) => {
@@ -94,7 +94,7 @@ export default function Materialslist() {
             <>
         <div key={crypto.randomUUID()}>
             
-        <Link href={`http://localhost:3100/downloadfile/${i.name}`} underline="hover">
+        <Link href={`/downloadfile/${encodeURIComponent(i.name)}`} underline="hover">
         {i.name}<FileDownloadIcon/>
       </Link>
       
@@ -122,14 +122,14 @@ export default function Materialslist() {
         <AccordionDetails>
         <Card className={styles.card} sx={{ minWidth: 275 }}>
       <CardContent>
-        <Link sx={{ fontSize: 25 }} href={`${item.Files[0].url}`} underline="hover">
+        <Link sx={{ fontSize: 25 }} href={item.Files[0]?.url} underline="hover">
         {'Перейти к видео лекции'}
       </Link>
         {item?.Files.map((i) => {
           return (
             <>
         <div key={crypto.randomUUID()}>
-        <Link href={`http://localhost:3100/downloadfile/${i.name}`} underline="hover">
+        <Link href={`/downloadfile/${encodeURIComponent(i.name)}`} underline="hover">
         {i.name}<FileDownloadIcon/>
       </Link>
       </div>

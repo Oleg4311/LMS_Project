@@ -158,7 +158,7 @@ React.useEffect(() => {
         "/userinfo"
       )
     ).json();
-    setGroupname(data.Group.name);
+    setGroupname(data?.Group?.name);
     console.log('DATA', data);
   };
   dataFetch();
