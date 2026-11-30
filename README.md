@@ -84,7 +84,7 @@ cd frontend && npm test -- --watchAll=false     # формирование па�
 
 CI на GitHub Actions запускает оба набора и сборку фронтенда.
 
-## Доработки после проекта (2026, с помощью Claude Code)
+## Доработки после проекта (2026)
 
 - API и сокеты требуют входа; действия преподавателя (события, лекции, пары, создание и удаление голосований) закрыты для студентов; удалить голосование может только автор.
 - Сервер больше не падает на запросах без сессии и не оставляет запросы без ответа при ошибках.
@@ -113,4 +113,4 @@ A student team project (January 9–20, 2023): a small learning management syste
 
 Team (see commit history): [Oleg4311](https://github.com/Oleg4311) (full-stack developer), [osolomennikova](https://github.com/osolomennikova), [yardanilenko](https://github.com/yardanilenko).
 
-To run: start PostgreSQL; in `backend` run `npm ci`, create `.env`, run the Sequelize migrations and seeds, then `npm run dev`; in `frontend` run `npm ci && npm start`. The 2026 cleanup (authentication checks, bug fixes, tests, CI) was done with Claude Code. Names, wiki texts and contacts in the app are fictional. This is a prototype: access control and input validation are incomplete, and the maps were not verified with a real API key.
+To run: start PostgreSQL; in `backend` run `npm ci`, create `.env`, run the Sequelize migrations and seeds, then `npm run dev`; in `frontend` run `npm ci && npm start`. The 2026 cleanup (authentication checks, bug fixes, tests, CI) was done later. Names, wiki texts and contacts in the app are fictional. This is a prototype: access control and input validation are incomplete, and the maps were not verified with a real API key.
