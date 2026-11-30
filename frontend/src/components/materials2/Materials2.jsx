@@ -48,7 +48,7 @@ export default function Materials2() {
         )
       ).json();
       // set state when the data received
-      setGroupid(data.Group.id);
+      setGroupid(data?.Group?.id);
       // if (groupid){
       //   navigate(`/lectures/${groupid}`);
       // } else {

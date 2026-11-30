@@ -27,7 +27,7 @@ export default function Profile() {
           ).json();
           // set state when the data received
           setData(data);
-          setImgSrc(`/images/${data.photo}`)
+          setImgSrc(`/images/${data?.photo}`)
         };
         dataFetch();
       }, []);
