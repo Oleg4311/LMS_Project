@@ -15,7 +15,6 @@ import Codereview from './components/codereview/Codereview';
 import PrivateRoutes from "./components/privateRoutes/PrivateRoutes";
 import Login from "./pages/login/Login";
 import Logout from "./pages/logout/Logout";
-import Materials from './components/materials/Materials';
 import Materials2 from './components/materials2/Materials2';
 import Contacts from './pages/Contacts/Contacts';
 import Universalprofile from './components/universalprofile/universalprofile';

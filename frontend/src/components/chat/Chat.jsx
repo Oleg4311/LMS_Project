@@ -28,7 +28,7 @@ function Chat() {
 
     useEffect(() => {
         if (!chatId) return;
-        const socket = io('http://localhost:3100');
+        const socket = io();
         socket.emit('join_contact', {chatId});
         setSocket(socket);
         return () => {

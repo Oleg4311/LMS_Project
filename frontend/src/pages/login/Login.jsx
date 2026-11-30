@@ -58,7 +58,7 @@ function Login() {
                 <TextField  placeholder="Login" onChange={(e) => setLogin(e.target.value)} name="login" variant="outlined" aria-describedby="my-helper-text" />
             </FormControl>
             <FormControl sx={{width:"100%",  margin: "5px"}}>
-                <TextField  placeholder="Password"  onChange={(e) => setPassword(e.target.value)} name="password" variant="outlined" aria-describedby="my-helper-text" />
+                <TextField  type="password" placeholder="Password"  onChange={(e) => setPassword(e.target.value)} name="password" variant="outlined" aria-describedby="my-helper-text" />
             </FormControl>
             <Button onClick={onSubmit} type="submit" variant="contained">Войти</Button>
             {error && <em style={{ color: "red" }}>{error}</em>}

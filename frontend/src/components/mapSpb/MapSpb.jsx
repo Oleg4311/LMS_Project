@@ -1,12 +1,17 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { loadYmaps } from '../../utils/ymaps';
 
 
 export default function MapSpb() {
 
+    const [error, setError] = useState('');
+
     useEffect(() => {
-        function init() {
-          // eslint-disable-next-line no-undef
-          const map = new ymaps.Map('map', {
+        let map = null;
+        let active = true;
+
+        function init(ymaps) {
+          map = new ymaps.Map('map-spb', {
             center: [59.943701, 30.360101],
             zoom: 10,
             controls: ['routeButtonControl', 'trafficControl', 'typeSelector', 'fullscreenControl']
@@ -32,7 +37,6 @@ export default function MapSpb() {
           types: { masstransit: true, pedestrian: true, taxi: true }
       });
 
-        // eslint-disable-next-line no-undef
         let myPlacemark = new ymaps.Placemark([59.943701, 30.360101], {
             balloonContent: `
                       <div class="balloon">
@@ -50,13 +54,24 @@ export default function MapSpb() {
           });
         map.geoObjects.add(myPlacemark);
         }
-        // eslint-disable-next-line no-undef
-        ymaps.ready(init);
+        loadYmaps()
+            .then((ymaps) => { if (active) init(ymaps); })
+            .catch((e) => {
+                if (active) setError(e.message === 'no-key'
+                    ? 'Карта отключена: не задан ключ Яндекс Карт.'
+                    : 'Не удалось загрузить Яндекс Карты.');
+            });
+
+        return () => {
+            active = false;
+            if (map) map.destroy();
+        };
       }, []);
+  if (error) return <p>{error}</p>;
   return (
 
         <div
-          id="map"
+          id="map-spb"
           className="map"
           style={{
             display: "flex", width: '800px', height: '400px',
