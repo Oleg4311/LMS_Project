@@ -26,7 +26,7 @@
 | [osolomennikova](https://github.com/osolomennikova) | Olity, Olga Solomennikova |
 | [yardanilenko](https://github.com/yardanilenko) | Yaroslav, Yaroslav Danilenko |
 
-Вклад каждого участника виден в истории коммитов. Состояние проекта до доработок отмечено тегом [`original`](https://github.com/Oleg4311/LMS_Project/tree/original).
+Вклад каждого участника виден в истории коммитов. Состояние проекта до доработок отмечено тегом [`original`](https://github.com/Oleg4311/learning-management-system/tree/original).
 
 ## Запуск
 
