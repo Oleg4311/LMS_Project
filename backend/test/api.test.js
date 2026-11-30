@@ -96,6 +96,13 @@ test('голосование: создание, ответ, чужой преп�
   assert.equal((await request(url, { cookie: teacher })).status, 404);
 });
 
+test('вики отдаёт страницы с текстом', async () => {
+  const cookie = await login('Vasja');
+  const res = await request('/wiki', { cookie });
+  assert.equal(res.data.length, 6);
+  assert.ok(res.data.every((page) => page.name && page.page.startsWith('# ')));
+});
+
 test('пары сохраняются и читаются', async () => {
   const cookie = await login('Vasja');
   const data = [[['А Б', 'В Г']]];
