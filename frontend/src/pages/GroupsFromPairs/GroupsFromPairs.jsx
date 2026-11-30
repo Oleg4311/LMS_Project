@@ -71,8 +71,8 @@ export default function GroupsFromPairs() {
             "/userinfo"
           )
         ).json();
-        setGroupid(data.Group.id);
-        setGroupname(data.Group.name);
+        setGroupid(data?.Group?.id);
+        setGroupname(data?.Group?.name);
         console.log('DATA', data);
       };
       dataFetch();
