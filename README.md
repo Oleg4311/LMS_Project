@@ -1,6 +1,6 @@
 # LMS: система управления обучением
 
-Учебный командный проект, 9–20 января 2023 года (по датам коммитов). Веб-приложение для учебной группы с двумя ролями, преподаватель и студент. Судя по содержимому (контакты и тексты вики), прототип делался под сценарии буткемпа Elbrus.
+Учебный командный проект, 9–20 января 2023 года (по датам коммитов). Веб-приложение для учебной группы с двумя ролями, преподаватель и студент. Названия, тексты вики и контакты в приложении вымышлены.
 
 ## Что есть в приложении
 
@@ -91,13 +91,14 @@ CI на GitHub Actions запускает оба набора и сборку ф
 - Ответ со составом группы больше не содержит хеши паролей; чужой чат нельзя прочитать или писать в него.
 - Закрыт выход за пределы каталога при скачивании файлов; имя и расширение аватара задаёт сервер.
 - Исправлены: кириллица в именах загружаемых файлов, дубли чата «Сохранённые сообщения», переход на страницу входа без сессии, скрытие пароля в форме входа, ошибки на страницах преподавателя без группы.
+- Тексты вики и контакты заменены вымышленными; страницы вики теперь берутся из базы.
 - Адреса `localhost:3100` в коде заменены на dev-прокси; ключ Яндекс Карт вынесен в переменную сборки.
 - Удалены неиспользуемые файлы, добавлены `.env.example`, тесты и CI.
 
 ## Ограничения
 
 - Это учебный прототип: проверялся только локальный запуск, продакшен-развёртывания нет.
-- Тексты страниц вики зашиты в `Wiki.jsx`; из базы берутся только их названия.
+- Вики только для чтения: редактора страниц нет.
 - Проверки прав неполные: любой вошедший пользователь видит профили и составы групп, голосования другой группы доступны по идентификатору, повторный голос через API не блокируется.
 - Файлы лекций с одинаковыми именами перезаписывают друг друга.
 - Входные данные почти не валидируются, защиты от подбора пароля нет.
@@ -112,4 +113,4 @@ A student team project (January 9–20, 2023): a small learning management syste
 
 Team (see commit history): [Oleg4311](https://github.com/Oleg4311) (full-stack developer), [osolomennikova](https://github.com/osolomennikova), [yardanilenko](https://github.com/yardanilenko).
 
-To run: start PostgreSQL; in `backend` run `npm ci`, create `.env`, run the Sequelize migrations and seeds, then `npm run dev`; in `frontend` run `npm ci && npm start`. The 2026 cleanup (authentication checks, bug fixes, tests, CI) was done with Claude Code. This is a prototype: access control and input validation are incomplete, wiki texts are hardcoded, and the maps were not verified with a real API key.
+To run: start PostgreSQL; in `backend` run `npm ci`, create `.env`, run the Sequelize migrations and seeds, then `npm run dev`; in `frontend` run `npm ci && npm start`. The 2026 cleanup (authentication checks, bug fixes, tests, CI) was done with Claude Code. Names, wiki texts and contacts in the app are fictional. This is a prototype: access control and input validation are incomplete, and the maps were not verified with a real API key.

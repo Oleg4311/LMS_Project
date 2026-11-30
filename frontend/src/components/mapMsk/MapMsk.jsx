@@ -12,7 +12,8 @@ export default function MapMsk() {
 
         function init(ymaps) {
           map = new ymaps.Map('map-msk', {
-            center: [55.706573, 37.597091],
+            // условная точка в центре города: адрес кампуса вымышлен
+            center: [55.751244, 37.618423],
             zoom: 10,
             controls: ['routeButtonControl', 'trafficControl', 'typeSelector', 'fullscreenControl']
           }, {
@@ -24,7 +25,7 @@ export default function MapMsk() {
             // Тип маршрутизации.
           type: 'masstransit',
           fromEnabled: true,
-          to: 'ул.Орджоникидзе, д. 11 стр. 10 (м. Ленинский проспект)',
+          to: [55.751244, 37.618423],
           toEnabled: true
         });
         control.routePanel.options.set({
@@ -37,20 +38,10 @@ export default function MapMsk() {
           types: { masstransit: true, pedestrian: true, taxi: true }
       });
 
-        let myPlacemark = new ymaps.Placemark([55.706573, 37.597091], {
-            balloonContent: `
-                      <div class="balloon">
-                        <div class="balloon__title">Elbrus Bootcamp</div>
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_-EhNBfCFQQ3CZ21N7-ianNNb3Z-WDoNTEg&usqp=CAU" alt="..." height="100" width="150"/> </br>
-                        <a href='https://elbrusboot.camp/' target="_blank">Подробнее</a>
-                      </div>
-                      `,
+        let myPlacemark = new ymaps.Placemark([55.751244, 37.618423], {
+            balloonContent: 'Кампус «Север» (демонстрационная точка)',
           }, {
-            iconLayout: 'default#imageWithContent', // Необходимо указать данный тип макета.
-            iconImageHref: 'https://cdn-icons-png.flaticon.com/512/2776/2776067.png', // Своё изображение иконки метки.
-            iconImageSize: [40, 40], // Размеры метки.
-            iconImageOffset: [-24, -24], // Смещение левого верхнего угла иконки относительно, её "ножки" (точки привязки).
-            iconContentOffset: [15, 15], // Смещение слоя с содержимым относительно слоя с картинкой.
+            preset: 'islands#blueEducationIcon',
           });
         map.geoObjects.add(myPlacemark);
         }
