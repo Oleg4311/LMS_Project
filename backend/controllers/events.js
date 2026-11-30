@@ -25,6 +25,7 @@ exports.allEvents = async (req, res) => {
             res.json(data)
         } catch (error) {
             console.log('ERROR LIST==>', error.message);
+            res.status(500).json({ message: 'Request failed' });
         }
     } else {
     try {
@@ -36,6 +37,7 @@ exports.allEvents = async (req, res) => {
         res.json(allEvents)
     } catch (error) {
         console.log('ERROR LIST==>', error.message);
+        res.status(500).json({ message: 'Request failed' });
     }
 }
 }

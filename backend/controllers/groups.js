@@ -7,5 +7,6 @@ exports.groups = async (req, res) => {
     res.send(groups);
   } catch (error) {
       console.log('ERROR GROUPSS==>', error.message);
+      res.status(500).json({ message: 'Request failed' });
   }
 }

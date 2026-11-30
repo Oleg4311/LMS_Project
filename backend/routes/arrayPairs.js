@@ -1,8 +1,9 @@
 const route = require("express").Router();
 const { ArrayPair } = require('../db/models');
+const { requireTeacher } = require('../middleware/auth');
 
 
-route.post("/pairs/", async (req, res) => {
+route.post("/pairs/", requireTeacher, async (req, res) => {
 
     const { data, group_name, group_id } = req.body;
     const stringArr = JSON.stringify(data);
@@ -23,6 +24,7 @@ route.get(`/pairs`, async (req, res) => {
       res.send(allPairs);
     } catch (error) {
       console.log("Error ==>", error);
+      res.status(500).json({ error: error.message });
     }
   });
 
