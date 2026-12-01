@@ -16,7 +16,7 @@
 ## Стек
 
 - Бэкенд: Node.js, Express, Sequelize, PostgreSQL, express-session, Socket.IO, Multer, bcrypt.
-- Фронтенд: React 18 (Create React App), Redux, React Router, MUI, react-big-calendar, Chart.js.
+- Фронтенд: React 18 (Vite), Redux, React Router, MUI, react-big-calendar, Chart.js.
 
 ## Команда
 
