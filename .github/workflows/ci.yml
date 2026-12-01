@@ -58,7 +58,4 @@ jobs:
       - run: npm test -- --watchAll=false
         env:
           CI: true
-      # в коде остались предупреждения ESLint времён проекта, поэтому сборка не считает их ошибками
       - run: npm run build
-        env:
-          CI: false

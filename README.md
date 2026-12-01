@@ -79,7 +79,7 @@
 
 ```bash
 cd backend && npm test                          # нужна PostgreSQL с миграциями и сидами; тесты пишут в неё данные
-cd frontend && npm test -- --watchAll=false     # формирование пар и загрузка карт
+cd frontend && npm test                        # формирование пар и загрузка карт
 ```
 
 CI на GitHub Actions запускает оба набора и сборку фронтенда.
@@ -95,6 +95,8 @@ CI на GitHub Actions запускает оба набора и сборку ф
 - Адреса `localhost:3100` в коде заменены на dev-прокси; ключ Яндекс Карт вынесен в переменную сборки.
 - Удалены неиспользуемые файлы, добавлены `.env.example`, тесты и CI.
 
+В 2026 интерфейс переведён с Create React App на Vite, тесты интерфейса на Vitest.
+
 ## Ограничения
 
 - Это учебный прототип: проверялся только локальный запуск, продакшен-развёртывания нет.
@@ -105,11 +107,10 @@ CI на GitHub Actions запускает оба набора и сборку ф
 - Аватарки-заглушки и часть картинок грузятся с внешних сайтов и могут быть недоступны.
 - Карты с настоящим ключом после выноса в переменную не проверялись.
 - В проверке чата в браузере (автоматический ввод) русское сообщение дважды сохранилось без последнего слова, английское полностью; причина не выяснена, поле ввода сторонней библиотеки не менялось.
-- Зависимости 2023 года не обновлялись; в коде остаются предупреждения ESLint.
 
 ## English
 
-A student team project (January 9–20, 2023): a small learning management system with teacher and student roles — calendar and code review scheduling, lecture materials, real-time chats (Socket.IO), polls, pair programming schedule, profiles and a wiki. Stack: Express, Sequelize, PostgreSQL; React 18, Redux, MUI.
+A student team project (January 9–20, 2023): a small learning management system with teacher and student roles — calendar and code review scheduling, lecture materials, real-time chats (Socket.IO), polls, pair programming schedule, profiles and a wiki. Stack: Express, Sequelize, PostgreSQL; React 18, Redux, MUI, Vite.
 
 Team (see commit history): [Oleg4311](https://github.com/Oleg4311) (full-stack developer), [osolomennikova](https://github.com/osolomennikova), [yardanilenko](https://github.com/yardanilenko).
 

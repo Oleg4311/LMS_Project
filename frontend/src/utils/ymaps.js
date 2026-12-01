@@ -1,7 +1,7 @@
 let loading = null;
 
 // Ключ берётся из переменной сборки REACT_APP_YANDEX_MAPS_API_KEY.
-export function loadYmaps(apiKey = process.env.REACT_APP_YANDEX_MAPS_API_KEY) {
+export function loadYmaps(apiKey = import.meta.env.REACT_APP_YANDEX_MAPS_API_KEY) {
   if (!apiKey) return Promise.reject(new Error('no-key'));
   if (!loading) {
     loading = new Promise((resolve, reject) => {
