@@ -64,6 +64,8 @@ export default function Codereview() {
 
       useEffect(() => {
         // fetch data
+        // пока группа не выбрана, запрашивать нечего
+        if (!groupsinput) return;
         const dataFetch = async () => {
           const data = await (
             await fetch(

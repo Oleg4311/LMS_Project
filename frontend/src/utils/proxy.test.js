@@ -1,4 +1,4 @@
-const { isApiRequest } = require('../setupProxy');
+import { isApiRequest } from '../../devProxy.mjs';
 
 const page = { headers: { accept: 'text/html,application/xhtml+xml' } };
 const data = { headers: { accept: '*/*' } };

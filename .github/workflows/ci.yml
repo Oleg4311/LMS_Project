@@ -55,10 +55,7 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npm test -- --watchAll=false
+      - run: npm test
         env:
           CI: true
-      # в коде остались предупреждения ESLint времён проекта, поэтому сборка не считает их ошибками
       - run: npm run build
-        env:
-          CI: false
